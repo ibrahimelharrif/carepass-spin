@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d1b3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>CarePass Spin &amp; Win</title>
+<style>
+  :root{
+    --teal:#00b4a6;
+    --teal-deep:#00988c;
+    --navy:#0d1b3d;
+    --navy-2:#16264d;
+    --gold:#d8b863;
+    --gold-lt:#f2da9c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    height:100%;margin:0;padding:0;
+    overflow:hidden;overscroll-behavior:none;
+    touch-action:manipulation;
+    background:var(--navy);
+    font-family:"Poppins","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  body[dir="rtl"]{font-family:"Poppins","Segoe UI",system-ui,"Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif}
+  #app{
+    position:fixed;inset:0;
+    height:100dvh;
+    display:flex;flex-direction:column;
+    background:
+      radial-gradient(120% 78% at 50% -8%, rgba(0,180,166,.30) 0%, rgba(13,27,61,0) 62%),
+      radial-gradient(95% 55% at 50% 112%, rgba(216,184,99,.20) 0%, rgba(13,27,61,0) 66%),
+      linear-gradient(180deg,#0d1b3d 0%,#0a1531 55%,#08122a 100%);
+    padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  }
+  header{
+    flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:2px 4px 0;
+  }
+  .brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:19px;letter-spacing:.2px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px rgba(0,180,166,.9)}
+  .brand b{color:#fff}
+  .brand span{color:var(--teal)}
+  #langBtn{
+    appearance:none;border:1.5px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.08);color:#fff;
+    font:inherit;font-weight:800;font-size:14px;
+    padding:7px 14px;border-radius:999px;min-height:40px;min-width:56px;
+    cursor:pointer;
+  }
+  #langBtn:active{background:rgba(255,255,255,.22)}
+  main{
+    flex:1 1 auto;min-height:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;
+  }
+  .titles{flex:0 0 auto;text-align:center;padding:2px 0 0}
+  .titles h1{
+    margin:0;font-size:clamp(21px,6.4vw,30px);line-height:1.05;
+    font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold-lt);
+  }
+  .titles p{
+    margin:4px 0 0;font-size:clamp(11.5px,3.2vw,14px);
+    font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.62);
+  }
+  .wheelwrap{
+    position:relative;
+    width:min(calc(100vw - 20px), calc(100dvh - 236px));
+    max-width:520px;
+    aspect-ratio:1 / 1;
+    margin:4px 0 2px;
+  }
+  canvas#wheel{
+    display:block;width:100%;height:100%;
+    border-radius:50%;
+    box-shadow:
+      0 0 0 4px rgba(216,184,99,.95),
+      0 0 0 8px rgba(10,21,49,.9),
+      0 14px 40px rgba(0,0,0,.55),
+      0 0 56px rgba(0,180,166,.25);
+  }
+  .pointer{
+    position:absolute;top:-3px;left:50%;transform:translateX(-50%);
+    width:0;height:0;z-index:3;
+    border-left:12px solid transparent;
+    border-right:12px solid transparent;
+    border-top:22px solid var(--gold-lt);
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.7));
+    pointer-events:none;
+  }
+  .hub{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:29%;height:29%;min-width:88px;min-height:88px;
+    border-radius:50%;
+    border:4px solid var(--gold);
+    background:radial-gradient(circle at 35% 28%, #16d3c1 0%, #00b4a6 46%, #007c73 100%);
+    color:#fff;font:inherit;font-weight:800;
+    font-size:clamp(14px,4.2vw,21px);
+    letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 8px 22px rgba(0,0,0,.5), inset 0 -4px 12px rgba(0,0,0,.3);
+    cursor:pointer;z-index:2;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;line-height:1;
+  }
+  .hub:active{transform:translate(-50%,-50%) scale(.95)}
+  .hint{
+    flex:0 0 auto;margin:0;font-size:13.5px;font-weight:600;
+    color:rgba(255,255,255,.72);text-align:center;letter-spacing:.02em;
+  }
+  /* Result overlay */
+  #result{
+    position:fixed;inset:0;z-index:20;
+    display:none;align-items:center;justify-content:center;
+    padding:18px;
+    background:rgba(6,14,30,.9);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  #result.show{display:flex;animation:fadein .22s ease-out}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .card{
+    width:100%;max-width:440px;
+    border-radius:26px;
+    padding:24px 18px 20px;
+    text-align:center;
+    background:linear-gradient(180deg,#12254a 0%,#0b1732 100%);
+    border:2px solid var(--gold);
+    box-shadow:0 22px 60px rgba(0,0,0,.65), 0 0 44px rgba(0,180,166,.22);
+    animation:pop .28s cubic-bezier(.18,.9,.3,1.25);
+  }
+  @keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+  .kicker{
+    font-size:12.5px;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 8px;
+  }
+  .card.sad .kicker{color:#8fa1c4}
+  .card.respin .kicker{color:#8fa1c4}
+  .prize{
+    margin:0;font-size:clamp(32px,10vw,54px);
+    line-height:1.04;font-weight:800;letter-spacing:-.01em;
+    color:var(--gold-lt);
+  }
+  .card.sad .prize{color:#fff}
+  .sub{margin:6px 0 0;font-size:clamp(16px,4.8vw,22px);font-weight:700;color:#fff;opacity:.95}
+  .claim{
+    margin:14px auto 0;max-width:320px;
+    font-size:13.5px;line-height:1.45;font-weight:600;
+    color:rgba(255,255,255,.8);
+  }
+  .again{
+    margin-top:18px;width:100%;
+    appearance:none;border:0;border-radius:16px;
+    padding:16px 18px;min-height:56px;
+    background:linear-gradient(180deg,#12cdbd,#00988c);
+    color:#fff;font:inherit;font-weight:800;font-size:17px;
+    letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 10px 24px rgba(0,152,140,.42);
+    cursor:pointer;
+  }
+  .again:active{transform:scale(.98)}
+  .foot{
+    margin-top:11px;font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);
+  }
+  @media (prefers-reduced-motion:reduce){ .card,#result.show{animation:none} }
+  /* Landscape on a phone: keep the wheel big, drop the headline */
+  @media (orientation:landscape) and (max-height:560px){
+    .titles{display:none}
+    .wheelwrap{width:min(calc(100dvh - 96px), 58vw);margin:0}
+    .hint{display:none}
+    header{padding-top:0}
+    #app{padding-top:max(4px,env(safe-area-inset-top))}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand" dir="ltr"><span class="dot"></span><b>Care</b><span>Pass</span></div>
+    <button id="langBtn" type="button" aria-label="Switch language">AR</button>
+  </header>
+  <main>
+    <div class="titles">
+      <h1 id="title">Spin &amp; Win</h1>
+      <p id="subtitle">CarePass prize wheel</p>
+    </div>
+    <div class="wheelwrap" id="wheelwrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" aria-label="Prize wheel"></canvas>
+      <button class="hub" id="spinBtn" type="button">SPIN</button>
+    </div>
+    <p class="hint" id="hint">Tap the wheel to spin</p>
+  </main>
+</div>
+
+<div id="result" role="dialog" aria-modal="true" aria-live="assertive">
+  <div class="card" id="card">
+    <p class="kicker" id="kicker">You won</p>
+    <p class="prize" id="prizeMain">1 month free</p>
+    <p class="sub" id="prizeSub">Individual plan</p>
+    <p class="claim" id="claim">Show this screen at the CarePass desk to claim your prize.</p>
+    <button class="again" id="againBtn" type="button">Spin again</button>
+    <p class="foot" dir="ltr">CarePass &middot; carepassghana.com</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FONT = "\"Poppins\",\"Segoe UI\",system-ui,-apple-system,Roboto,\"Helvetica Neue\",Arial,sans-serif";
+
+  // Each slice's angular size IS its weight, so what the customer sees is what they get:
+  // free months narrow, discounts wide, hard luck a single small slice.
+  var SECTORS = [
+    {a:20, fill:"#e0bf6b", ink:"#0d1b3d",
+      lbl:{en:["1 MONTH","free, individual"], ar:["شهر مجاني","فردي"]},
+      res:{en:["1 month free","Individual plan"], ar:["شهر مجاني","باقة فردية"]}},
+    {a:18, fill:"#f0d99b", ink:"#0d1b3d",
+      lbl:{en:["1 MONTH","free, family"], ar:["شهر مجاني","عائلي"]},
+      res:{en:["1 month free","Family plan"], ar:["شهر مجاني","باقة عائلية"]}},
+    {a:28, fill:"#16264d", ink:"#ffffff",
+      lbl:{en:["50% OFF","first month"], ar:["خصم 50%","أول شهر"]},
+      res:{en:["50% off","First month"], ar:["خصم 50%","على أول شهر"]}},
+    {a:32, fill:"#00b4a6", ink:"#ffffff",
+      lbl:{en:["30% OFF","first month"], ar:["خصم 30%","أول شهر"]},
+      res:{en:["30% off","First month"], ar:["خصم 30%","على أول شهر"]}},
+    {a:34, fill:"#16264d", ink:"#ffffff",
+      lbl:{en:["25% OFF","first month"], ar:["خصم 25%","أول شهر"]},
+      res:{en:["25% off","First month"], ar:["خصم 25%","على أول شهر"]}},
+    {a:30, fill:"#00b4a6", ink:"#ffffff",
+      lbl:{en:["3 MONTHS","20% off"], ar:["3 شهور","خصم 20%"]},
+      res:{en:["3 months","20% off each month"], ar:["3 شهور","خصم 20% كل شهر"]}},
+    {a:26, fill:"#1b2f57", ink:"#ffffff",
+      lbl:{en:["100 CEDI","voucher"], ar:["قسيمة 100","جنيه"]},
+      res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"],
+           ar:["قسيمة 100 جنيه","عيادة كير آند سوشيال أو دلتا ديجنوستيك"]}},
+    {a:26, fill:"#00988c", ink:"#ffffff",
+      lbl:{en:["FREE TEST","HbA1c"], ar:["تحليل مجاني","HbA1c"]},
+      res:{en:["Free HbA1c test","Delta Diagnostic Center"], ar:["تحليل HbA1c مجاني","دلتا ديجنوستيك سنتر"]}},
+    {a:50, fill:"#00b4a6", ink:"#ffffff",
+      lbl:{en:["FREE CHECK","sugar + BP"], ar:["فحص مجاني","سكر وضغط"]},
+      res:{en:["Free sugar & BP check","Take it right now, at the stall"],
+           ar:["فحص سكر وضغط","مجانًا دلوقتي في الاستاند"]}},
+    {a:50, fill:"#e0bf6b", ink:"#0d1b3d",
+      lbl:{en:["EXTRA CANDY",""], ar:["كاندي زيادة",""]},
+      res:{en:["Extra candy","Grab it now"], ar:["كاندي زيادة","خده دلوقتي"]}},
+    {a:16, fill:"#1b2f57", ink:"#ffffff",
+      lbl:{en:["200 CEDI OFF","any plan"], ar:["خصم 200","أي باقة"]},
+      res:{en:["200 Cedi off","Any plan"], ar:["خصم 200 جنيه","على أي باقة"]}},
+    {a:30, fill:"#46557a", ink:"#ffffff",
+      lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
+      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true}
+  ];
+
+  var STR = {
+    en:{spin:"SPIN", hint:"Tap the wheel to spin", title:"Spin & Win", subtitle:"CarePass prize wheel",
+        kicker:"You won", kickerSad:"No prize this time", kickerRespin:"One more go",
+        claim:"Show this screen at the CarePass desk to claim your prize.",
+        claimSad:"Give the wheel another go.",
+        claimRespin:"Tap below and give the wheel another spin.",
+        again:"Spin again", lang:"AR"},
+    ar:{spin:"لُف", hint:"دوس على العجلة", title:"لُف واكسب", subtitle:"عجلة جوائز CarePass",
+        kicker:"مبروك", kickerSad:"حظ أوفر المرة دي", kickerRespin:"محاولة كمان",
+        claim:"ورّي الشاشة دي عند استاند CarePass للاستلام.",
+        claimSad:"جرّب العجلة تاني.",
+        claimRespin:"دوس تحت ولف العجلة تاني.",
+        again:"لُف تاني", lang:"EN"}
+  };
+
+  var canvas = document.getElementById("wheel");
+  var ctx = canvas.getContext("2d");
+  var wrap = document.getElementById("wheelwrap");
+  var spinBtn = document.getElementById("spinBtn");
+  var hintEl = document.getElementById("hint");
+  var titleEl = document.getElementById("title");
+  var subTitleEl = document.getElementById("subtitle");
+  var langBtn = document.getElementById("langBtn");
+  var resultEl = document.getElementById("result");
+  var cardEl = document.getElementById("card");
+  var kickerEl = document.getElementById("kicker");
+  var mainEl = document.getElementById("prizeMain");
+  var subEl = document.getElementById("prizeSub");
+  var claimEl = document.getElementById("claim");
+  var againBtn = document.getElementById("againBtn");
+
+  var total = 0, i;
+  for (i = 0; i < SECTORS.length; i++) total += SECTORS[i].a;
+  var starts = [], acc = 0;
+  for (i = 0; i < SECTORS.length; i++){ starts.push(acc); acc += SECTORS[i].a; }
+
+  var lang = "en";
+  try { var saved = localStorage.getItem("cp-spin-lang"); if (saved === "ar" || saved === "en") lang = saved; } catch(e){}
+
+  var rotation = 12.5, spinning = false, reduceMotion = false;  // rest with a slice centred under the pointer
+  try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+    langBtn.textContent = STR[lang].lang;
+    spinBtn.textContent = STR[lang].spin;
+    hintEl.textContent = STR[lang].hint;
+    titleEl.textContent = STR[lang].title;
+    subTitleEl.textContent = STR[lang].subtitle;
+    againBtn.textContent = STR[lang].again;
+    try { localStorage.setItem("cp-spin-lang", lang); } catch(e){}
+    draw();
+  }
+
+  function shade(hex, k){
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.min(255, Math.round(((n >> 16) & 255) * k));
+    var g = Math.min(255, Math.round(((n >> 8) & 255) * k));
+    var b = Math.min(255, Math.round((n & 255) * k));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+
+  function draw(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var size = Math.round(wrap.clientWidth);
+    if (size < 40) size = 300;
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    var cx = size / 2, cy = size / 2;
+    var R = size / 2 - 3;
+    var hubR = R * 0.30;               // dark ring under the SPIN button
+    var xIn = hubR + Math.max(7, R * 0.05);
+    var xOut = R - Math.max(9, R * 0.07);
+    var avail = xOut - xIn;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotation * Math.PI / 180);
+
+    var a0 = -Math.PI / 2;
+    for (var s = 0; s < SECTORS.length; s++){
+      var sec = SECTORS[s];
+      var sweep = (sec.a / total) * Math.PI * 2;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R, a0, a0 + sweep);
+      ctx.closePath();
+      var g = ctx.createRadialGradient(0, 0, R * 0.12, 0, 0, R);
+      g.addColorStop(0, shade(sec.fill, 1.14));
+      g.addColorStop(0.55, sec.fill);
+      g.addColorStop(1, shade(sec.fill, 0.86));
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.2, size * 0.006);
+      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.stroke();
+
+      var mid = a0 + sweep / 2;
+      var lbl = (sec.lbl[lang] || sec.lbl.en);
+      var main = lbl[0] || "", sub = lbl[1] || "";
+
+      // Fit the run (main + smaller suffix) into the radial space between hub and rim.
+      var fs = Math.max(9, R * 0.088);
+      var fsSub = fs * 0.74;
+      ctx.font = "800 " + fs + "px " + FONT;
+      var wMain = ctx.measureText(main).width;
+      ctx.font = "600 " + fsSub + "px " + FONT;
+      var wSub = sub ? ctx.measureText(" " + sub).width : 0;
+      var wTot = wMain + wSub;
+      if (wTot > avail){
+        var k = avail / wTot;
+        fs *= k; fsSub *= k;
+        wMain *= k; wSub *= k;
+      }
+
+      // Flip is decided by where the slice sits ON SCREEN (mid + current rotation),
+      // so every label stays upright wherever the wheel stops.
+      var onScreen = mid + rotation * Math.PI / 180;
+      onScreen = ((onScreen % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      var flipped = (onScreen > Math.PI / 2 && onScreen < Math.PI * 1.5);
+      ctx.save();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = sec.ink;
+
+      var xStart;
+      if (flipped){ ctx.rotate(mid + Math.PI); xStart = -xOut; }
+      else        { ctx.rotate(mid);           xStart =  xIn;  }
+
+      ctx.font = "800 " + fs + "px " + FONT;
+      ctx.fillText(main, xStart, 0);
+      if (sub){
+        ctx.font = "600 " + fsSub + "px " + FONT;
+        ctx.fillText(" " + sub, xStart + wMain, 0);
+      }
+      ctx.restore();
+
+      a0 += sweep;
+    }
+
+    // dark ring under the SPIN button
+    ctx.beginPath();
+    ctx.arc(0, 0, hubR, 0, Math.PI * 2);
+    ctx.fillStyle = "#0d1b3d";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function pickIndex(){
+    var r = Math.random() * total, a2 = 0;
+    for (var s = 0; s < SECTORS.length; s++){
+      a2 += SECTORS[s].a;
+      if (r < a2) return s;
+    }
+    return SECTORS.length - 1;
+  }
+
+  function hideResult(){ resultEl.classList.remove("show"); }
+
+  function showResult(idx){
+    var sec = SECTORS[idx];
+    var r = sec.res[lang] || sec.res.en;
+    var t = STR[lang];
+    mainEl.textContent = r[0];
+    subEl.textContent = r[1];
+    cardEl.classList.remove("sad", "respin");
+    if (sec.sad){
+      cardEl.classList.add("sad");
+      kickerEl.textContent = t.kickerSad;
+      claimEl.textContent = t.claimSad;
+      againBtn.textContent = t.again;
+    } else if (sec.respin){
+      cardEl.classList.add("respin");
+      kickerEl.textContent = t.kickerRespin;
+      claimEl.textContent = t.claimRespin;
+      againBtn.textContent = t.spin;
+    } else {
+      kickerEl.textContent = t.kicker;
+      claimEl.textContent = t.claim;
+      againBtn.textContent = t.again;
+    }
+    resultEl.classList.add("show");
+    try { if (navigator.vibrate) navigator.vibrate([30, 40, 60]); } catch(e){}
+  }
+
+  function spin(){
+    if (spinning) return;
+    spinning = true;
+    hideResult();
+    spinBtn.disabled = true;
+
+    var idx = pickIndex();
+    var sec = SECTORS[idx];
+    var mid = starts[idx] + sec.a / 2;
+    var jitter = (Math.random() - 0.5) * sec.a * 0.2;   // land well inside the slice, never on an edge
+
+    var targetMod = (360 - (mid + jitter)) % 360;
+    if (targetMod < 0) targetMod += 360;
+    var cur = ((rotation % 360) + 360) % 360;
+    var delta = targetMod - cur;
+    if (delta < 0) delta += 360;
+
+    var turns = 5 + Math.floor(Math.random() * 2);
+    var travel = turns * 360 + delta;
+    var startRot = rotation;
+    var dur = reduceMotion ? 1500 : 5200 + Math.random() * 700;
+    var t0 = null;
+
+    function frame(now){
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 4);
+      rotation = startRot + travel * e;
+      draw();
+      if (t < 1){
+        requestAnimationFrame(frame);
+      } else {
+        rotation = startRot + travel;
+        draw();
+        spinning = false;
+        spinBtn.disabled = false;
+        showResult(idx);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  spinBtn.addEventListener("click", function(e){ e.preventDefault(); spin(); });
+  canvas.addEventListener("click", function(e){ e.preventDefault(); spin(); });
+  againBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    hideResult();
+    setTimeout(spin, 60);
+  });
+  langBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    lang = (lang === "en") ? "ar" : "en";
+    applyLang();
+  });
+
+  var rt = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(rt);
+    rt = setTimeout(draw, 120);
+  });
+  window.addEventListener("orientationchange", function(){ setTimeout(draw, 250); });
+
+  applyLang();
+  draw();
+})();
+</script>
+</body>
+</html>
