@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
@@ -26,7 +26,6 @@
     color:#fff;
     -webkit-font-smoothing:antialiased;
   }
-  body[dir="rtl"]{font-family:"Poppins","Segoe UI",system-ui,"Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif}
   #app{
     position:fixed;inset:0;
     height:100dvh;
@@ -46,14 +45,6 @@
   .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px rgba(0,180,166,.9)}
   .brand b{color:#fff}
   .brand span{color:var(--teal)}
-  #langBtn{
-    appearance:none;border:1.5px solid rgba(255,255,255,.35);
-    background:rgba(255,255,255,.08);color:#fff;
-    font:inherit;font-weight:800;font-size:14px;
-    padding:7px 14px;border-radius:999px;min-height:40px;min-width:56px;
-    cursor:pointer;
-  }
-  #langBtn:active{background:rgba(255,255,255,.22)}
   main{
     flex:1 1 auto;min-height:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -168,6 +159,41 @@
     margin-top:11px;font-size:11px;font-weight:700;
     letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);
   }
+  /* Laptop / desktop: wheel on the left, titles and hint on the right */
+  @media (min-width:1000px){
+    #app{padding:16px 30px}
+    header{padding:0 2px}
+    .brand{font-size:22px}
+    main{
+      display:grid;
+      grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);
+      grid-template-areas:"wheel titles" "wheel hint";
+      align-items:center;justify-items:center;
+      gap:10px 40px;
+    }
+    .wheelwrap{
+      grid-area:wheel;
+      width:min(calc(100dvh - 110px), 64vw);
+      max-width:780px;margin:0;
+    }
+    .titles{grid-area:titles;text-align:left;align-self:end;justify-self:start;max-width:560px;padding:0}
+    .titles h1{font-size:clamp(34px,3.2vw,58px)}
+    .titles p{font-size:15px;letter-spacing:.16em}
+    .hint{grid-area:hint;text-align:left;align-self:start;justify-self:start;font-size:16.5px;max-width:520px}
+    canvas#wheel{cursor:pointer;transition:box-shadow .2s ease}
+    .wheelwrap:hover canvas#wheel{box-shadow:
+      0 0 0 4px rgba(216,184,99,.95),
+      0 0 0 8px rgba(0,21,49,.9),
+      0 18px 48px rgba(0,0,0,.6),
+      0 0 70px rgba(0,180,166,.34)}
+    .hub:hover{filter:brightness(1.09)}
+    .card{max-width:520px}
+    .prize{font-size:clamp(40px,3.4vw,64px)}
+  }
+  @media (min-width:1000px) and (max-height:700px){
+    .wheelwrap{width:min(calc(100dvh - 84px), 58vw)}
+    .titles h1{font-size:clamp(28px,2.6vw,40px)}
+  }
   @media (prefers-reduced-motion:reduce){ .card,#result.show{animation:none} }
   /* Landscape on a phone: keep the wheel big, drop the headline */
   @media (orientation:landscape) and (max-height:560px){
@@ -183,7 +209,6 @@
 <div id="app">
   <header>
     <div class="brand" dir="ltr"><span class="dot"></span><b>Care</b><span>Pass</span></div>
-    <button id="langBtn" type="button" aria-label="Switch language">AR</button>
   </header>
   <main>
     <div class="titles">
@@ -220,52 +245,44 @@
   // free months narrow, discounts wide, hard luck a single small slice.
   var SECTORS = [
     {a:24, fill:"#e0bf6b", ink:"#0d1b3d",
-      lbl:{en:["1 MONTH","free, individual"], ar:["شهر مجاني","فردي"]},
-      res:{en:["1 month free","Individual plan"], ar:["شهر مجاني","باقة فردية"]}},
+      lbl:{en:["1 MONTH","free, individual"]},
+      res:{en:["1 month free","Individual plan"]}},
     {a:22, fill:"#f0d99b", ink:"#0d1b3d",
-      lbl:{en:["1 MONTH","free, family"], ar:["شهر مجاني","عائلي"]},
-      res:{en:["1 month free","Family plan"], ar:["شهر مجاني","باقة عائلية"]}},
+      lbl:{en:["1 MONTH","free, family"]},
+      res:{en:["1 month free","Family plan"]}},
     {a:40, fill:"#16264d", ink:"#ffffff",
-      lbl:{en:["50% OFF","first month"], ar:["خصم 50%","أول شهر"]},
-      res:{en:["50% off","First month"], ar:["خصم 50%","على أول شهر"]}},
+      lbl:{en:["50% OFF","first month"]},
+      res:{en:["50% off","First month"]}},
     {a:36, fill:"#00b4a6", ink:"#ffffff",
-      lbl:{en:["30% OFF","first month"], ar:["خصم 30%","أول شهر"]},
-      res:{en:["30% off","First month"], ar:["خصم 30%","على أول شهر"]}},
+      lbl:{en:["30% OFF","first month"]},
+      res:{en:["30% off","First month"]}},
     {a:36, fill:"#1b2f57", ink:"#ffffff",
-      lbl:{en:["100 CEDI","voucher"], ar:["قسيمة 100","جنيه"]},
-      res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"],
-           ar:["قسيمة 100 جنيه","عيادة كير آند سوشيال أو دلتا ديجنوستيك"]}},
+      lbl:{en:["100 CEDI","voucher"]},
+      res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"]}},
     {a:56, fill:"#00b4a6", ink:"#ffffff",
-      lbl:{en:["FREE CHECK","sugar + BP"], ar:["فحص مجاني","سكر وضغط"]},
-      res:{en:["Free sugar & BP check","Take it right now, at the stall"],
-           ar:["فحص سكر وضغط","مجانًا دلوقتي في الاستاند"]}},
+      lbl:{en:["FREE CHECK","sugar + BP"]},
+      res:{en:["Free sugar & BP check","Take it right now, at the stall"]}},
     {a:56, fill:"#e0bf6b", ink:"#0d1b3d",
-      lbl:{en:["EXTRA CANDY",""], ar:["كاندي زيادة",""]},
-      res:{en:["Extra candy","Grab it now"], ar:["كاندي زيادة","خده دلوقتي"]}},
+      lbl:{en:["EXTRA CANDY",""]},
+      res:{en:["Extra candy","Grab it now"]}},
     {a:32, fill:"#46557a", ink:"#ffffff",
-      lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
-      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true},
+      lbl:{en:["SPIN AGAIN",""]},
+      res:{en:["Spin again","Give it another go"]}, respin:true},
     {a:32, fill:"#56658c", ink:"#ffffff",
-      lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
-      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true},
+      lbl:{en:["SPIN AGAIN",""]},
+      res:{en:["Spin again","Give it another go"]}, respin:true},
     {a:26, fill:"#33405c", ink:"#ffffff",
-      lbl:{en:["NOT LUCKY",""], ar:["حظ أوفر",""]},
-      res:{en:["Not lucky","No prize this time"], ar:["حظ أوفر","مفيش جايزة المرة دي"]}, sad:true}
+      lbl:{en:["NOT LUCKY",""]},
+      res:{en:["Not lucky","No prize this time"]}, sad:true}
   ];
 
   var STR = {
-    en:{spin:"SPIN", hint:"Tap the wheel to spin", title:"Spin & Win", subtitle:"CarePass prize wheel",
-        kicker:"You won", kickerSad:"No prize this time", kickerRespin:"One more go",
-        claim:"Show this screen at the CarePass desk to claim your prize.",
-        claimSad:"Give the wheel another go.",
-        claimRespin:"Tap below and give the wheel another spin.",
-        again:"Spin again", lang:"AR"},
-    ar:{spin:"لُف", hint:"دوس على العجلة", title:"لُف واكسب", subtitle:"عجلة جوائز CarePass",
-        kicker:"مبروك", kickerSad:"حظ أوفر المرة دي", kickerRespin:"محاولة كمان",
-        claim:"ورّي الشاشة دي عند استاند CarePass للاستلام.",
-        claimSad:"جرّب العجلة تاني.",
-        claimRespin:"دوس تحت ولف العجلة تاني.",
-        again:"لُف تاني", lang:"EN"}
+    spin:"SPIN", hint:"Click the wheel or press SPIN", title:"Spin & Win", subtitle:"CarePass prize wheel",
+    kicker:"You won", kickerSad:"No prize this time", kickerRespin:"One more go",
+    claim:"Show this screen at the CarePass desk to claim your prize.",
+    claimSad:"Give the wheel another go.",
+    claimRespin:"Click below and give the wheel another spin.",
+    again:"Spin again"
   };
 
   var canvas = document.getElementById("wheel");
@@ -275,7 +292,6 @@
   var hintEl = document.getElementById("hint");
   var titleEl = document.getElementById("title");
   var subTitleEl = document.getElementById("subtitle");
-  var langBtn = document.getElementById("langBtn");
   var resultEl = document.getElementById("result");
   var cardEl = document.getElementById("card");
   var kickerEl = document.getElementById("kicker");
@@ -289,23 +305,16 @@
   var starts = [], acc = 0;
   for (i = 0; i < SECTORS.length; i++){ starts.push(acc); acc += SECTORS[i].a; }
 
-  var lang = "en";
-  try { var saved = localStorage.getItem("cp-spin-lang"); if (saved === "ar" || saved === "en") lang = saved; } catch(e){}
 
   var rotation = 12.5, spinning = false, reduceMotion = false;  // rest with a slice centred under the pointer
   try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
 
-  function applyLang(){
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
-    document.body.dir = (lang === "ar") ? "rtl" : "ltr";
-    langBtn.textContent = STR[lang].lang;
-    spinBtn.textContent = STR[lang].spin;
-    hintEl.textContent = STR[lang].hint;
-    titleEl.textContent = STR[lang].title;
-    subTitleEl.textContent = STR[lang].subtitle;
-    againBtn.textContent = STR[lang].again;
-    try { localStorage.setItem("cp-spin-lang", lang); } catch(e){}
+  function initText(){
+    spinBtn.textContent = STR.spin;
+    hintEl.textContent = STR.hint;
+    titleEl.textContent = STR.title;
+    subTitleEl.textContent = STR.subtitle;
+    againBtn.textContent = STR.again;
     draw();
   }
 
@@ -357,7 +366,7 @@
       ctx.stroke();
 
       var mid = a0 + sweep / 2;
-      var lbl = (sec.lbl[lang] || sec.lbl.en);
+      var lbl = sec.lbl.en;
       var main = lbl[0] || "", sub = lbl[1] || "";
 
       // Fit the run (main + smaller suffix) into the radial space between hub and rim.
@@ -420,8 +429,8 @@
 
   function showResult(idx){
     var sec = SECTORS[idx];
-    var r = sec.res[lang] || sec.res.en;
-    var t = STR[lang];
+    var r = sec.res.en;
+    var t = STR;
     mainEl.textContent = r[0];
     subEl.textContent = r[1];
     cardEl.classList.remove("sad", "respin");
@@ -493,11 +502,6 @@
     hideResult();
     setTimeout(spin, 60);
   });
-  langBtn.addEventListener("click", function(e){
-    e.preventDefault();
-    lang = (lang === "en") ? "ar" : "en";
-    applyLang();
-  });
 
   var rt = null;
   window.addEventListener("resize", function(){
@@ -506,8 +510,7 @@
   });
   window.addEventListener("orientationchange", function(){ setTimeout(draw, 250); });
 
-  applyLang();
-  draw();
+  initText();
 })();
 </script>
 </body>
