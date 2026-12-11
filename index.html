@@ -140,6 +140,7 @@
     text-transform:uppercase;color:var(--teal);margin:0 0 8px;
   }
   .card.sad .kicker{color:#8fa1c4}
+  .card.respin .kicker{color:#8fa1c4}
   .prize{
     margin:0;font-size:clamp(32px,10vw,54px);
     line-height:1.04;font-weight:800;letter-spacing:-.01em;
@@ -218,44 +219,59 @@
   // Each slice's angular size IS its weight, so what the customer sees is what they get:
   // free months narrow, discounts wide, hard luck a single small slice.
   var SECTORS = [
-    {a:25, fill:"#e0bf6b", ink:"#0d1b3d",
+    {a:20, fill:"#e0bf6b", ink:"#0d1b3d",
       lbl:{en:["1 MONTH","free · indiv"], ar:["شهر مجاني","فردي"]},
       res:{en:["1 month free","Individual plan"], ar:["شهر مجاني","باقة فردية"]}},
-    {a:20, fill:"#f0d99b", ink:"#0d1b3d",
+    {a:18, fill:"#f0d99b", ink:"#0d1b3d",
       lbl:{en:["1 MONTH","free · family"], ar:["شهر مجاني","عائلي"]},
       res:{en:["1 month free","Family plan"], ar:["شهر مجاني","باقة عائلية"]}},
-    {a:35, fill:"#00b4a6", ink:"#ffffff",
-      lbl:{en:["1 WEEK","free"], ar:["أسبوع مجاني",""]},
-      res:{en:["1 week free","Any plan"], ar:["أسبوع مجاني","أي باقة"]}},
-    {a:45, fill:"#16264d", ink:"#ffffff",
+    {a:28, fill:"#16264d", ink:"#ffffff",
       lbl:{en:["50% OFF","first month"], ar:["خصم 50%","أول شهر"]},
       res:{en:["50% off","First month"], ar:["خصم 50%","على أول شهر"]}},
-    {a:50, fill:"#00b4a6", ink:"#ffffff",
+    {a:32, fill:"#00b4a6", ink:"#ffffff",
       lbl:{en:["30% OFF","first month"], ar:["خصم 30%","أول شهر"]},
       res:{en:["30% off","First month"], ar:["خصم 30%","على أول شهر"]}},
-    {a:45, fill:"#16264d", ink:"#ffffff",
+    {a:34, fill:"#16264d", ink:"#ffffff",
+      lbl:{en:["25% OFF","first month"], ar:["خصم 25%","أول شهر"]},
+      res:{en:["25% off","First month"], ar:["خصم 25%","على أول شهر"]}},
+    {a:30, fill:"#00b4a6", ink:"#ffffff",
       lbl:{en:["3 MONTHS","20% off"], ar:["3 شهور","خصم 20%"]},
       res:{en:["3 months","20% off each month"], ar:["3 شهور","خصم 20% كل شهر"]}},
-    {a:30, fill:"#00988c", ink:"#ffffff",
-      lbl:{en:["FREE MONTH","for a friend"], ar:["شهر مجاني","لصديق"]},
-      res:{en:["1 free month","For a friend"], ar:["شهر مجاني","لصديقك"]}},
-    {a:80, fill:"#1b2f57", ink:"#ffffff",
-      lbl:{en:["15% OFF","any plan"], ar:["خصم 15%","أي باقة"]},
-      res:{en:["15% off","Any plan"], ar:["خصم 15%","على أي باقة"]}},
+    {a:26, fill:"#1b2f57", ink:"#ffffff",
+      lbl:{en:["100 CEDI","voucher"], ar:["قسيمة 100","جنيه"]},
+      res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"],
+           ar:["قسيمة 100 جنيه","عيادة كير آند سوشيال أو دلتا ديجنوستيك"]}},
+    {a:26, fill:"#00988c", ink:"#ffffff",
+      lbl:{en:["FREE TEST","HbA1c"], ar:["تحليل مجاني","HbA1c"]},
+      res:{en:["Free HbA1c test","Delta Diagnostic Center"], ar:["تحليل HbA1c مجاني","دلتا ديجنوستيك سنتر"]}},
+    {a:46, fill:"#00b4a6", ink:"#ffffff",
+      lbl:{en:["FREE CHECK","sugar + BP"], ar:["فحص مجاني","سكر وضغط"]},
+      res:{en:["Free sugar & BP check","Take it right now, at the stall"],
+           ar:["فحص سكر وضغط","مجانًا دلوقتي في الاستاند"]}},
+    {a:46, fill:"#e0bf6b", ink:"#0d1b3d",
+      lbl:{en:["EXTRA CANDY",""], ar:["كاندي زيادة",""]},
+      res:{en:["Extra candy","Grab it now"], ar:["كاندي زيادة","خده دلوقتي"]}},
+    {a:24, fill:"#1b2f57", ink:"#ffffff",
+      lbl:{en:["200 CEDI OFF","any plan"], ar:["خصم 200","أي باقة"]},
+      res:{en:["200 Cedi off","Any plan"], ar:["خصم 200 جنيه","على أي باقة"]}},
     {a:30, fill:"#46557a", ink:"#ffffff",
-      lbl:{en:["HARD LUCK","try again"], ar:["حظ أوفر","جرّب تاني"]},
-      res:{en:["Hard luck","Try again!"], ar:["حظ أوفر","جرّب تاني"]}, sad:true}
+      lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
+      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true}
   ];
 
   var STR = {
     en:{spin:"SPIN", hint:"Tap the wheel to spin", title:"Spin & Win", subtitle:"CarePass prize wheel",
-        kicker:"You won", kickerSad:"No prize this time",
+        kicker:"You won", kickerSad:"No prize this time", kickerRespin:"One more go",
         claim:"Show this screen at the CarePass desk to claim your prize.",
-        claimSad:"Give the wheel another go.", again:"Spin again", lang:"AR"},
+        claimSad:"Give the wheel another go.",
+        claimRespin:"Tap below and give the wheel another spin.",
+        again:"Spin again", lang:"AR"},
     ar:{spin:"لُف", hint:"دوس على العجلة", title:"لُف واكسب", subtitle:"عجلة جوائز CarePass",
-        kicker:"مبروك", kickerSad:"حظ أوفر المرة دي",
+        kicker:"مبروك", kickerSad:"حظ أوفر المرة دي", kickerRespin:"محاولة كمان",
         claim:"ورّي الشاشة دي عند استاند CarePass للاستلام.",
-        claimSad:"جرّب العجلة تاني.", again:"لُف تاني", lang:"EN"}
+        claimSad:"جرّب العجلة تاني.",
+        claimRespin:"دوس تحت ولف العجلة تاني.",
+        again:"لُف تاني", lang:"EN"}
   };
 
   var canvas = document.getElementById("wheel");
@@ -414,14 +430,21 @@
     var t = STR[lang];
     mainEl.textContent = r[0];
     subEl.textContent = r[1];
+    cardEl.classList.remove("sad", "respin");
     if (sec.sad){
       cardEl.classList.add("sad");
       kickerEl.textContent = t.kickerSad;
       claimEl.textContent = t.claimSad;
+      againBtn.textContent = t.again;
+    } else if (sec.respin){
+      cardEl.classList.add("respin");
+      kickerEl.textContent = t.kickerRespin;
+      claimEl.textContent = t.claimRespin;
+      againBtn.textContent = t.spin;
     } else {
-      cardEl.classList.remove("sad");
       kickerEl.textContent = t.kicker;
       claimEl.textContent = t.claim;
+      againBtn.textContent = t.again;
     }
     resultEl.classList.add("show");
     try { if (navigator.vibrate) navigator.vibrate([30, 40, 60]); } catch(e){}
