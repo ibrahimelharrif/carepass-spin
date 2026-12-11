@@ -155,6 +155,18 @@
     cursor:pointer;
   }
   .again:active{transform:scale(.98)}
+  .actions{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+  .actions .again{margin-top:0;width:auto;flex:1 1 auto}
+  .close{
+    flex:0 0 auto;
+    appearance:none;border:1.5px solid rgba(255,255,255,.34);
+    background:rgba(255,255,255,.07);color:#fff;
+    font:inherit;font-weight:700;font-size:16px;
+    padding:16px 22px;min-height:56px;min-width:108px;
+    border-radius:16px;cursor:pointer;letter-spacing:.02em;
+  }
+  .close:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.52)}
+  .close:active{transform:scale(.98)}
   .foot{
     margin-top:11px;font-size:11px;font-weight:700;
     letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);
@@ -230,7 +242,10 @@
     <p class="prize" id="prizeMain">1 month free</p>
     <p class="sub" id="prizeSub">Individual plan</p>
     <p class="claim" id="claim">Show this screen at the CarePass desk to claim your prize.</p>
-    <button class="again" id="againBtn" type="button">Spin again</button>
+    <div class="actions">
+      <button class="again" id="againBtn" type="button">Spin again</button>
+      <button class="close" id="closeBtn" type="button">Close</button>
+    </div>
     <p class="foot" dir="ltr">CarePass &middot; carepassghana.com</p>
   </div>
 </div>
@@ -299,6 +314,7 @@
   var subEl = document.getElementById("prizeSub");
   var claimEl = document.getElementById("claim");
   var againBtn = document.getElementById("againBtn");
+  var closeBtn = document.getElementById("closeBtn");
 
   var total = 0, i;
   for (i = 0; i < SECTORS.length; i++) total += SECTORS[i].a;
@@ -497,6 +513,13 @@
 
   spinBtn.addEventListener("click", function(e){ e.preventDefault(); spin(); });
   canvas.addEventListener("click", function(e){ e.preventDefault(); spin(); });
+  closeBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    hideResult();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && resultEl.classList.contains("show")) hideResult();
+  });
   againBtn.addEventListener("click", function(e){
     e.preventDefault();
     hideResult();
