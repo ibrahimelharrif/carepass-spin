@@ -253,25 +253,25 @@
     {a:40, fill:"#16264d", ink:"#ffffff",
       lbl:{en:["50% OFF","first month"]},
       res:{en:["50% off","First month"]}},
-    {a:36, fill:"#00b4a6", ink:"#ffffff",
+    {a:36, fill:"#00b4a6", ink:"#0d1b3d",
       lbl:{en:["30% OFF","first month"]},
       res:{en:["30% off","First month"]}},
     {a:36, fill:"#1b2f57", ink:"#ffffff",
       lbl:{en:["100 CEDI","voucher"]},
       res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"]}},
-    {a:56, fill:"#00b4a6", ink:"#ffffff",
+    {a:56, fill:"#00b4a6", ink:"#0d1b3d",
       lbl:{en:["FREE CHECK","sugar + BP"]},
       res:{en:["Free sugar & BP check","Take it right now, at the stall"]}},
     {a:56, fill:"#e0bf6b", ink:"#0d1b3d",
       lbl:{en:["EXTRA CANDY",""]},
       res:{en:["Extra candy","Grab it now"]}},
-    {a:32, fill:"#46557a", ink:"#ffffff",
+    {a:32, fill:"#3a4a6d", ink:"#ffffff",
       lbl:{en:["SPIN AGAIN",""]},
       res:{en:["Spin again","Give it another go"]}, respin:true},
-    {a:32, fill:"#56658c", ink:"#ffffff",
+    {a:32, fill:"#47567d", ink:"#ffffff",
       lbl:{en:["SPIN AGAIN",""]},
       res:{en:["Spin again","Give it another go"]}, respin:true},
-    {a:26, fill:"#33405c", ink:"#ffffff",
+    {a:26, fill:"#2b3750", ink:"#ffffff",
       lbl:{en:["NOT LUCKY",""]},
       res:{en:["Not lucky","No prize this time"]}, sad:true}
   ];
@@ -338,8 +338,8 @@
     var cx = size / 2, cy = size / 2;
     var R = size / 2 - 3;
     var hubR = R * 0.30;               // dark ring under the SPIN button
-    var xIn = hubR + Math.max(7, R * 0.05);
-    var xOut = R - Math.max(9, R * 0.07);
+    var xIn = hubR + Math.max(4, R * 0.028);
+    var xOut = R - Math.max(6, R * 0.042);
     var avail = xOut - xIn;
 
     ctx.save();
@@ -370,8 +370,8 @@
       var main = lbl[0] || "", sub = lbl[1] || "";
 
       // Fit the run (main + smaller suffix) into the radial space between hub and rim.
-      var fs = Math.max(9, R * 0.088);
-      var fsSub = fs * 0.74;
+      var fs = Math.max(11, R * 0.105);
+      var fsSub = fs * 0.78;
       ctx.font = "800 " + fs + "px " + FONT;
       var wMain = ctx.measureText(main).width;
       ctx.font = "600 " + fsSub + "px " + FONT;
