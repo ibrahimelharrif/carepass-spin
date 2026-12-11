@@ -89,9 +89,9 @@
   .pointer{
     position:absolute;top:-3px;left:50%;transform:translateX(-50%);
     width:0;height:0;z-index:3;
-    border-left:14px solid transparent;
-    border-right:14px solid transparent;
-    border-top:25px solid var(--gold-lt);
+    border-left:12px solid transparent;
+    border-right:12px solid transparent;
+    border-top:22px solid var(--gold-lt);
     filter:drop-shadow(0 3px 5px rgba(0,0,0,.7));
     pointer-events:none;
   }
@@ -364,9 +364,11 @@
         wMain *= k; wSub *= k;
       }
 
-      // Right half reads from the hub outward; left half is flipped upright and reads
-      // from the rim inward, so no label is ever upside down.
-      var flipped = (mid > Math.PI / 2 && mid < Math.PI * 1.5);
+      // Flip is decided by where the slice sits ON SCREEN (mid + current rotation),
+      // so every label stays upright wherever the wheel stops.
+      var onScreen = mid + rotation * Math.PI / 180;
+      onScreen = ((onScreen % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      var flipped = (onScreen > Math.PI / 2 && onScreen < Math.PI * 1.5);
       ctx.save();
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -434,7 +436,7 @@
     var idx = pickIndex();
     var sec = SECTORS[idx];
     var mid = starts[idx] + sec.a / 2;
-    var jitter = (Math.random() - 0.5) * sec.a * 0.4;   // stay clear of slice edges
+    var jitter = (Math.random() - 0.5) * sec.a * 0.2;   // land well inside the slice, never on an edge
 
     var targetMod = (360 - (mid + jitter)) % 360;
     if (targetMod < 0) targetMod += 360;
