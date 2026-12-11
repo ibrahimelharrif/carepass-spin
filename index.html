@@ -219,32 +219,38 @@
   // Each slice's angular size IS its weight, so what the customer sees is what they get:
   // free months narrow, discounts wide, hard luck a single small slice.
   var SECTORS = [
-    {a:30, fill:"#e0bf6b", ink:"#0d1b3d",
+    {a:24, fill:"#e0bf6b", ink:"#0d1b3d",
       lbl:{en:["1 MONTH","free, individual"], ar:["شهر مجاني","فردي"]},
       res:{en:["1 month free","Individual plan"], ar:["شهر مجاني","باقة فردية"]}},
-    {a:28, fill:"#f0d99b", ink:"#0d1b3d",
+    {a:22, fill:"#f0d99b", ink:"#0d1b3d",
       lbl:{en:["1 MONTH","free, family"], ar:["شهر مجاني","عائلي"]},
       res:{en:["1 month free","Family plan"], ar:["شهر مجاني","باقة عائلية"]}},
-    {a:44, fill:"#16264d", ink:"#ffffff",
+    {a:40, fill:"#16264d", ink:"#ffffff",
       lbl:{en:["50% OFF","first month"], ar:["خصم 50%","أول شهر"]},
       res:{en:["50% off","First month"], ar:["خصم 50%","على أول شهر"]}},
-    {a:48, fill:"#00b4a6", ink:"#ffffff",
+    {a:36, fill:"#00b4a6", ink:"#ffffff",
       lbl:{en:["30% OFF","first month"], ar:["خصم 30%","أول شهر"]},
       res:{en:["30% off","First month"], ar:["خصم 30%","على أول شهر"]}},
-    {a:40, fill:"#1b2f57", ink:"#ffffff",
+    {a:36, fill:"#1b2f57", ink:"#ffffff",
       lbl:{en:["100 CEDI","voucher"], ar:["قسيمة 100","جنيه"]},
       res:{en:["100 Cedi voucher","Care & Social Poly Clinic or Delta Diagnostic Center"],
            ar:["قسيمة 100 جنيه","عيادة كير آند سوشيال أو دلتا ديجنوستيك"]}},
-    {a:62, fill:"#00b4a6", ink:"#ffffff",
+    {a:56, fill:"#00b4a6", ink:"#ffffff",
       lbl:{en:["FREE CHECK","sugar + BP"], ar:["فحص مجاني","سكر وضغط"]},
       res:{en:["Free sugar & BP check","Take it right now, at the stall"],
            ar:["فحص سكر وضغط","مجانًا دلوقتي في الاستاند"]}},
-    {a:62, fill:"#e0bf6b", ink:"#0d1b3d",
+    {a:56, fill:"#e0bf6b", ink:"#0d1b3d",
       lbl:{en:["EXTRA CANDY",""], ar:["كاندي زيادة",""]},
       res:{en:["Extra candy","Grab it now"], ar:["كاندي زيادة","خده دلوقتي"]}},
-    {a:46, fill:"#46557a", ink:"#ffffff",
+    {a:32, fill:"#46557a", ink:"#ffffff",
       lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
-      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true}
+      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true},
+    {a:32, fill:"#56658c", ink:"#ffffff",
+      lbl:{en:["SPIN AGAIN",""], ar:["لُف تاني",""]},
+      res:{en:["Spin again","Give it another go"], ar:["لُف تاني","جرّب حظك مرة كمان"]}, respin:true},
+    {a:26, fill:"#33405c", ink:"#ffffff",
+      lbl:{en:["NOT LUCKY",""], ar:["حظ أوفر",""]},
+      res:{en:["Not lucky","No prize this time"], ar:["حظ أوفر","مفيش جايزة المرة دي"]}, sad:true}
   ];
 
   var STR = {
